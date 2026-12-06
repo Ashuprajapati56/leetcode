@@ -12,35 +12,36 @@ class Solution {
 public:
     ListNode* rotateRight(ListNode* head, int k) {
 
-         if(head==NULL||head->next==NULL ) return head;
+    //case 1
+    if(head==NULL || head->next==NULL) return head;
 
-           ListNode*t=head;
+    //find the length of the list
 
-           ListNode*tail=NULL;
+    int n=0;
+    ListNode*temp=head;
+    ListNode*tail=NULL;
+    
+    while(temp!=NULL){
+        if(temp->next==NULL) tail = temp;
+        temp=temp->next;
+        n++;
+    }
 
-            int cnt=1;
-        while(t->next!=NULL){
-            t=t->next;
-            cnt++;
-        }  
+    k=k%n;
+    if(k==0) return head;
+    temp =head;
 
+    for(int i=1;i<n-k;i++){
+        temp=temp->next;
 
-        tail=t;
-       
+    }
 
-        k=k%cnt;
-        if(k==0) return head;
+    tail->next=head;
+    head=temp->next;
+    temp->next=NULL;
 
-        t=head;
+    return head;
 
-        for(int i=1;i<cnt-k;i++){
-            t=t->next;
-
-        }
-        tail->next=head;
-        head=t->next;
-        t->next=NULL;
-
-        return head;
+        
     }
 };
