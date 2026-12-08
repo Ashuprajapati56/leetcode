@@ -11,33 +11,60 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        ListNode*ta=list1;
-        ListNode*tb=list2;
-        ListNode*c=new ListNode(100);
-        ListNode*tc=c;
+        // ListNode*ta=list1;
+        // ListNode*tb=list2;
+        // ListNode*c=new ListNode(100);
+        // ListNode*tc=c;
 
-        while(ta!=NULL && tb!=NULL){
-            if(ta->val<=tb->val){
-                ListNode*t=new ListNode(ta->val);
-                tc->next=t;
-                tc=t;
-                ta=ta->next;
+        // while(ta!=NULL && tb!=NULL){
+        //     if(ta->val<=tb->val){
+        //         ListNode*t=new ListNode(ta->val);
+        //         tc->next=t;
+        //         tc=t;
+        //         ta=ta->next;
+        //     }
+        //     else{
+        //         ListNode*t=new ListNode(tb->val);
+        //         tc->next=t;
+        //         tc=t;
+        //         tb=tb->next;
+
+        //     }
+        // }
+        // if(ta==NULL){
+        //     tc->next=tb;
+        // }
+        // else{
+        //     tc->next=ta;
+        // }
+        // return c->next;
+
+        ListNode*a=list1;
+         ListNode*b=list2;
+         ListNode*c=new ListNode(100);
+         ListNode*t=c;
+
+         while(a!=NULL && b!=NULL){
+            if(a->val<=b->val){
+                t->next=a;
+                a=a->next;
+                t=t->next;
+
             }
             else{
-                ListNode*t=new ListNode(tb->val);
-                tc->next=t;
-                tc=t;
-                tb=tb->next;
+                  t->next=b;
+                b=b->next;
+                t=t->next;
 
             }
-        }
-        if(ta==NULL){
-            tc->next=tb;
-        }
-        else{
-            tc->next=ta;
-        }
-        return c->next;
-        
+         }
+         if(a==NULL){
+            t->next=b;
+         }
+         else{
+            t->next=a;
+         }
+
+      return c->next;  
     }
 };
