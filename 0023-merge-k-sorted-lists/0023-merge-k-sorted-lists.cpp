@@ -40,10 +40,10 @@ public:
 
         while(lists.size() > 1) {
 
-            ListNode* a = lists.back();
+            ListNode* a = lists[lists.size()-1];
             lists.pop_back();
 
-            ListNode* b = lists.back();
+            ListNode* b = lists[lists.size()-1];
             lists.pop_back();
 
             ListNode* c = merge(a, b);
