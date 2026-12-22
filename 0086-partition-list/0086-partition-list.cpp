@@ -15,16 +15,16 @@ public:
           ListNode*hi=new ListNode(100);
             ListNode*tl=lo;
               ListNode*th=hi;
-                
-        while(head!=NULL){
-            if(head->val<x){
-                tl->next=head;
-                head=head->next;
+                ListNode*t=head;
+        while(t!=NULL){
+            if(t->val<x){
+                tl->next=t;
+                t=t->next;
                 tl=tl->next;
             }
             else{
-                 th->next=head;
-                head=head->next;
+                 th->next=t;
+                t=t->next;
                 th=th->next;
 
             }
